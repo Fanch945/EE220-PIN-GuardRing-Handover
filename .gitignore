@@ -1,0 +1,8 @@
+﻿# 运行中的临时产物（不入交接仓库；只收整理后的交接包）
+*.log
+*.str
+*.tmp
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
