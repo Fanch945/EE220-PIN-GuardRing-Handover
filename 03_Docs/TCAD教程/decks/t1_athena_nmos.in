@@ -1,0 +1,151 @@
+# =====================================================================
+#  t1_athena_nmos.in   ——  题一：基于 ATHENA 的 NMOS 器件工艺仿真
+# ---------------------------------------------------------------------
+#  对应任务书：NMOS 晶体管（工艺建模），ATHENA + TonyPlot
+#  提交图：
+#     t1_mask_intensity.png   掩模光强分布（一维成像窗口）
+#     t1_struct_mesh.png      器件结构网格图
+#     t1_doping.png           掺杂分布（Net Doping 云图）
+#     t1_cutline_sd.png       源/漏区纵向 Cutline 浓度分布（标注结深）
+#     t1_cutline_ch.png       沟道中心纵向 Cutline 浓度分布
+#  输出结构：t1_nmos.str   （四电极 gate/source/drain/substrate，供 t2 使用）
+# ---------------------------------------------------------------------
+#  实机验证状态（2026-12-15，Athena 5.22.3.R / Atlas 5.30.0.R / Windows）：
+#     ✅ 整段可从头跑到 quit：0 error；四个电极全部成功设置（gate=poly，source/drain=Al，substrate=backside）
+#     ✅ t1_mask.str（Image contrast=0.9988）、t1_resist.str、t1_nmos.str 均正常生成
+#     ✅ Atlas 能读入 t1_nmos.str（5932 节点 / 4 电极 / 6 区域）并求解
+#     ⚠️ 电学冒烟检查未通过：Id-Vg 扫描（Vg=-10…+5 V）时 Id 几乎不变（≈6.7e-4 A/um），
+#        Id-Vd 在 ±V 下对称线性（≈150 Ω）→ 源漏之间像"电阻直通"，栅控没有体现。
+#        下一步要用 Net Doping 云图确认源漏结是否只在两侧（注入掩模是否生效）、
+#        结深是否过深把沟道穿通；也可能是栅介质/栅接触问题。详见 decks/README.md「尚未解决」。
+#  与最初版本的差异（都是实跑后改的，原因见各步注释）：
+#     - develop kim 时间 60s → 20s
+#     - 右镜像位置：以本实跑版为准 —— 在铝刻蚀之后、电极之前（129→134 行）；"提前到接触孔/铝之前"的旧笔记已作废
+#     - 电极落在金属/多晶硅上（ATHENA 的 ELECTRODE 只认 metal/poly，不能直接点硅）
+#     - deposit 的 divisions 重新给（divi=2 会报 "Chosen divisions are not good"）
+# ---------------------------------------------------------------------
+#  用法：把本目录复制到纯英文工作目录（如 E:\...\sedatools\work\t1_nmos_proc），
+#        在 DeckBuild 里打开 → Run（Ctrl+R）。
+#        **产物写入 DeckBuild 的 Working Directory，不是本文件所在目录！**
+#        本文件里的 tonyplot 行不带 -set：.set 是"显示设置文件"，要你在 TonyPlot
+#        里调好图后 File → Save Set Files 手动保存，之后再用 `tonyplot x.str -set x.set`。
+# =====================================================================
+
+go athena
+
+# ---------------------------------------------------------------------
+# 第一部分：i-line 投影光刻成像（对应任务书 (1)）
+#   依据：唐龙谷教材 例 2-80（完整光刻流程）
+# ---------------------------------------------------------------------
+# 1.1 照明与成像系统
+illumination i.line
+illum.filter clear.fil circle sigma=0.38
+projection na=0.54
+pupil.filter clear.fil circle
+
+# 1.2 版图：★实测标定——lay.clear 画出来的区域在光强图上是"暗"的（遮光），
+#     没画的区域才是透光。要得到"左半边透光（x<0.35）"，就把 x>0.35 画成遮光区。
+#     正性胶 AZ1350J：透光处曝光后被显影除去 → 显影后开口在左（源漏注入窗口），
+#     遮光处保留胶，保护沟道区不被注入。layout 的 x 与工艺网格的 x 同一坐标系。
+layout lay.clear x.lo=0.35 z.lo=-3 x.hi=2.0 z.hi=3
+
+# 1.3 一维成像窗口：x 从 -1 到 1 μm，空间步长 0.05 μm
+image clear win.x.lo=-1.0 win.z.lo=-0.5 win.x.hi=1.0 win.z.hi=0.5 dx=0.05 one.d
+
+# 1.4 保存"掩模 + 光强"结构文件并出图（任务书要的"掩模光强分布图"）
+structure outfile=t1_mask.str intensity mask
+tonyplot t1_mask.str
+#   报告要点：掩模边缘处光强不是阶跃，而是有限宽度的过渡区。
+#   成因：投影光刻的有限数值孔径 + 部分相干照明，掩模高频分量被光瞳截断，
+#   像面复振幅卷积了点扩散函数，因此边缘出现"斜坡/振铃"。
+
+# ---------------------------------------------------------------------
+# 第二部分：工艺流程建模与结构生成（对应任务书 (2)）
+# ---------------------------------------------------------------------
+
+# 2.1 二维非均匀网格：表面与结区加密，纵向深处稀释（控制节点数 < 20000）
+line x loc=0.00 spac=0.02
+line x loc=0.20 spac=0.01
+line x loc=0.35 spac=0.01
+line x loc=0.50 spac=0.02
+line x loc=1.00 spac=0.05
+line y loc=0.00 spac=0.005
+line y loc=0.05 spac=0.005
+line y loc=0.30 spac=0.02
+line y loc=1.00 spac=0.10
+line y loc=2.00 spac=0.50
+
+# 2.2 衬底：<100> 晶向 P 型硅，1e15 cm^-3
+init silicon orient=100 c.boron=1e15 two.d
+
+# 2.3 初期热氧化（pad oxide），作为注入的牺牲/缓冲层
+diffuse time=30 temp=1000 dryo2 press=1.0 hcl=3
+
+# 2.4 AZ1350J 光刻胶旋涂 / 曝光 / 后烘 / 显影
+#     ——复刻任务书要求的光刻步骤，掩模沿用第一部分"左半边透光"的版图
+deposit name.resist=AZ1350J thick=0.8 divisions=30
+rate.develop name.resist=AZ1350J i.line c.dill=0.018
+expose dose=240.0 num.refl=10
+bake time=30 temp=100
+#     ★实测修正：教材例 2-80 的 develop kim time=60 在本版本会把光刻胶整层溶掉
+#       （显影后结构里已无 AZ1350J 材料 → strip 报 "Nothing was etched" → 注入等于无掩模）。
+#       改成 time=20 steps=4 substeps=10 后：显影开口 x<约 0.22 μm，x>0.25 的胶保留，
+#       随后 strip 正常（0 warning）。
+develop kim time=20 steps=4 substeps=10
+structure outfile=t1_resist.str
+tonyplot t1_resist.str
+#     → 出图后用 TonyPlot 确认：胶在左侧开了口、右侧仍有胶（这是注入掩模是否正确的判据）
+
+# 2.5 源漏区双步磷注入（胶作掩模；右半边留到镜像生成）
+#     第一步：低剂量、能量低（浅），形成轻掺杂区（类似 LDD 的思路）
+implant phosphor dose=3.0e13 energy=40 pearson tilt=7
+#     第二步：高剂量、能量高（深），形成重掺杂源漏/接触区
+implant phosphor dose=5.0e15 energy=80 pearson tilt=7
+
+# 2.6 剥胶（ATHENA 的 STRIP 语句；实测在"胶还在"的前提下 0 warning）
+strip
+
+# 2.7 高温退火 + 氧化推结（一次干氧同时完成退火激活与栅氧生长）
+method fermi compress
+diffuse time=60 temp=1050 dryo2 press=1.0 hcl=3
+
+# ---------------------------------------------------------------------
+# 第三部分：接触孔 + 多晶硅栅 + 铝 + 右镜像 + 四个电极（任务书 (2) 后半）
+# ---------------------------------------------------------------------
+# 3.1 源区接触孔：把 x<0.30 的氧化层去掉，栅氧保留在 0.30~1.0
+#     （只开左边；右边靠后面的 mirror 生成）
+etch oxide left p1.x=0.30
+
+# 3.2 多晶硅栅：整面淀积后只保留沟道上方（x>0.35）
+#     ★ATHENA 的 ELECTRODE 只认 metal / polysilicon 区域，不能直接把电极点在下层硅上；
+#       所以栅用多晶硅、源漏用铝垫，这样四个电极才都能"找到"。
+deposit polysilicon thick=0.2 divisions=6
+etch polysilicon left p1.x=0.35
+
+# 3.3 铝：整面淀积后只保留源垫（x<0.28，落在开孔的硅上）
+#     ★实测：deposit alumin 用 divi=2 会报 "Chosen divisions are not good for the structure"，
+#       改用 divisions=10（ATHENA 自动调整到适配网格的 12 层）。
+deposit alumin thick=0.5 divisions=10
+etch alumin right p1.x=0.28
+
+# 3.4 右镜像：得到完整对称 NMOS（源垫 0~0.28，栅 0.35~1.65，漏垫 1.72~2.0）
+#     ★顺序以本实跑版为准（0 error）：铝刻蚀之后 → mirror → 电极。
+#       若提前到接触孔/淀积之前，需补右侧开孔/图形步骤（只开左边的 etch 不会自动生成右半）；
+structure mirror right
+
+# 3.5 定义四个电极（gate 在 poly 上，source/drain 在铝上，substrate 取背面）
+electrode name=gate     x=1.00 y=-0.10
+electrode name=source   x=0.15 y=-0.20
+electrode name=drain    x=1.85 y=-0.20
+electrode name=substrate backside
+
+# 3.6 保存结构文件（t2 要用）并出结构/掺杂图
+structure outfile=t1_nmos.str
+tonyplot t1_nmos.str
+
+# 3.7 提取源漏结深与栅氧厚度（写进报告用；extract 只在 DeckBuild 里执行）
+extract name="Xj_source" xj silicon mat.occno=1 x.val=0.15 junc.occno=1
+extract name="Xj_drain"  xj silicon mat.occno=1 x.val=1.85 junc.occno=1
+extract name="Tox_gate"  thickness oxide mat.occno=1 x.val=1.00
+
+quit

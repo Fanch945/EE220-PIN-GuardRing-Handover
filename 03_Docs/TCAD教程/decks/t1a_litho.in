@@ -1,0 +1,33 @@
+# =====================================================================
+#  t1a_litho.in  ——  题一 第(1)小问：i-line 投影光刻成像（单独跑）
+# ---------------------------------------------------------------------
+#  用途：只跑光刻成像段，得到 t1_mask.str（含掩模图形与一维光强分布）。
+#        已完成实机验证：Athena 5.22.3.R / OPTOLITH Enabled，
+#        输出 Image contrast = 0.9988，t1_mask.str 正常生成。
+#  运行：DeckBuild 打开本文件 → Run（Ctrl+R）
+#  产物：t1_mask.str  →  在 TonyPlot 里看掩模与光强
+#  提示：本文件不要加 `-set xxx.set`；.set 是"显示设置文件"，
+#        需要你在 TonyPlot 里调好图后 File → Save Set Files 手动保存。
+# =====================================================================
+
+go athena
+
+# 1) 照明与成像系统：i-line 光源、部分相干因子、数值孔径、光瞳滤波器
+illumination i.line
+illum.filter clear.fil circle sigma=0.38
+projection na=0.54
+pupil.filter clear.fil circle
+
+# 2) 版图：★实测标定——lay.clear 画出来的区域在光强图上是"暗"的（遮光），
+#    没画的区域才是透光。所以要得到"左半边透光（x<0.35）"，应把 x>0.35 画成遮光区。
+#    （正性胶 AZ1350J：透光处曝光后被显影除去，形成 x<0.35 的注入窗口）
+layout lay.clear x.lo=0.35 z.lo=-3 x.hi=2.0 z.hi=3
+
+# 3) 一维成像窗口：x 从 -1 到 1 μm，步长 0.05 μm
+image clear win.x.lo=-1.0 win.z.lo=-0.5 win.x.hi=1.0 win.z.hi=0.5 dx=0.05 one.d
+
+# 4) 保存"掩模 + 光强"结构文件，并用 TonyPlot 打开
+structure outfile=t1_mask.str intensity mask
+tonyplot t1_mask.str
+
+quit

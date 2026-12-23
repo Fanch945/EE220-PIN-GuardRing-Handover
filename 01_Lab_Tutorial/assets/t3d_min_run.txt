@@ -1,0 +1,160 @@
+﻿
+
+                                   A T L A S
+
+            Version:  atlas 5.30.0.R (Wed May 13 17:58:02 PDT 2020)
+
+                           Copyright (c) 1984 - 2020
+                        Silvaco Inc. All rights reserved
+
+    We acknowledge the contribution of the following collaborative partners:
+
+                              Stanford University
+
+
+
+               ======================================================
+
+                  ATLAS                           : enabled
+
+                  S-PISCES                        : enabled
+
+                  BLAZE                           : enabled
+
+                  GIGA                            : enabled
+
+                  LUMINOUS                        : enabled
+
+                  LED                             : enabled
+
+                  TFT                             : enabled
+
+                  ORGANIC DISPLAY                 : enabled
+
+                  ORGANIC SOLAR                   : enabled
+
+                  MIXEDMODE                       : enabled
+
+                  LASER                           : enabled
+
+                  VCSEL                           : enabled
+
+                  FERRO                           : enabled
+
+                  QUANTUM                         : enabled
+
+                  NOISE                           : enabled
+
+                  REM                             : enabled
+
+                  MAGNETIC                        : enabled
+
+                  DEVICE3D                        : enabled
+
+                  THERMAL3D                       : enabled
+
+                  GIGA3D                          : enabled
+
+                  MIXEDMODE3D                     : enabled
+
+                  TFT3D                           : enabled
+
+                  QUANTUM3D                       : enabled
+
+                  LUMINOUS3D                      : enabled
+
+                  REM3D                           : enabled
+
+                  MAGNETIC3D                      : enabled
+
+                  LED3D                           : enabled
+
+                  LASER3D                         : enabled
+
+                  MIXEDMODE XL                    : enabled
+
+                  S-PISCES BUNDLE                 : enabled
+
+                  BLAZE BUNDLE                    : enabled
+
+                  TFT BUNDLE                      : enabled
+
+                  ORGANIC BUNDLE                  : enabled
+
+                  DEVICE3D BUNDLE                 : enabled
+
+                  TFT3D BUNDLE                    : enabled
+
+               ======================================================
+
+                           Wed Dec 16 01:42:06 2026
+
+                           Executing on host: LynchF
+                       Current SFLM Server: LynchF:3162/
+
+
+
+	####################################################
+	######                                        ######
+	######           Running on 1 CPU             ######
+	######           16 CPUs available            ######
+	######                                        ######
+	####################################################
+   1... go atlas
+   2... mesh three.d
+   3... x.mesh loc=0 spac=0.2
+   4... x.mesh loc=1 spac=0.2
+   5... y.mesh loc=0 spac=0.02
+   6... y.mesh loc=0.10 spac=0.02
+   7... y.mesh loc=0.30 spac=0.05
+   8... y.mesh loc=1 spac=0.2
+   9... z.mesh loc=0 spac=0.2
+  10... z.mesh loc=1 spac=0.2
+  11... region num=1 material=silicon x.min=0 x.max=1 y.min=0.10 y.max=1 z.min=0 z.max=1
+  12... region num=2 material=silicon x.min=0 x.max=1 y.min=0 y.max=0.10 z.min=0 z.max=1
+  13... electrode name=anode top
+  14... electrode name=cathode bottom
+  15... doping n.type conc=1e15 uniform region=1
+  16... doping p.type conc=1e17 uniform region=2
+  17... save outfile=t3d_test.str
+  18... quit
+ 
+ 
+Electrode #1
+Name: anode               
+ Number of boundary nodes: 36
+ Dimensions in microns: 
+       min         max
+ x 0.000e+000  1.000e+000 
+ y 0.000e+000  0.000e+000 
+ z 0.000e+000  1.000e+000 
+
+ 
+Electrode #2
+Name: cathode             
+ Number of boundary nodes: 36
+ Dimensions in microns: 
+       min         max
+ x 0.000e+000  1.000e+000 
+ y 1.000e+000  1.000e+000 
+ z 0.000e+000  1.000e+000 
+
+
+Mesh statistics:
+ Total number of grid points    =     648
+ Number of grid points in plane =     108
+ Number of triangles in plane   =     170
+ Obtuse triangles in plane      =       0  ( 0.0%)
+ Total number of z planes       =       6
+ Total number of prisms         =     850
+  
+ Warning: No Solution Present.
+ Writing mesh only.
+
+Starting module:   DEVICE 3D                      
+
+
+MASTER format file written to t3d_test.str
+
+ATLAS version 5.30.0.R finished at Wed Dec 16 01:42:11 2026
+

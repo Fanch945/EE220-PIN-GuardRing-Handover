@@ -1,0 +1,18 @@
+go atlas
+mesh three.d
+x.mesh loc=0 spac=0.2
+x.mesh loc=1 spac=0.2
+y.mesh loc=0 spac=0.02
+y.mesh loc=0.10 spac=0.02
+y.mesh loc=0.30 spac=0.05
+y.mesh loc=1 spac=0.2
+z.mesh loc=0 spac=0.2
+z.mesh loc=1 spac=0.2
+region num=1 material=silicon x.min=0 x.max=1 y.min=0.10 y.max=1 z.min=0 z.max=1
+region num=2 material=silicon x.min=0 x.max=1 y.min=0 y.max=0.10 z.min=0 z.max=1
+electrode name=anode top
+electrode name=cathode bottom
+doping n.type conc=1e15 uniform region=1
+doping p.type conc=1e17 uniform region=2
+save outfile=t3d_test.str
+quit

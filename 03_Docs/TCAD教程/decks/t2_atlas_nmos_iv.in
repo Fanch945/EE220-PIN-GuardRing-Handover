@@ -1,0 +1,105 @@
+# =====================================================================
+#  t2_atlas_nmos_iv.in  ——  题二：基于 ATLAS 的 NMOS 器件直流特性仿真
+# ---------------------------------------------------------------------
+#  对应任务书：NMOS 晶体管（电学特性），ATLAS + TonyPlot
+#  前置：t1_athena_nmos.in 已运行成功，得到 t1_nmos.str
+#        （四电极：gate / source / drain / substrate）
+#  提交图：
+#     t2_idvds_family.png   Id-Vds 输出特性曲线族（多条 Vgs 叠加）
+#     t2_idvgs.png          Id-Vgs 转移特性曲线（并标注 Vth）
+#  提交数据：
+#     t2_idvds_vg*.log     每个栅压一份 log
+#     t2_idvgs.log         转移特性 log
+# ---------------------------------------------------------------------
+#  关键手法（教材/张林教程 Chap 3）：
+#    一条曲线一个 log 文件，最后用 tonyplot -overlay 叠加；
+#    不能指望一个 log 里装下多条 Vgs 的曲线。
+# =====================================================================
+
+go atlas
+
+# 1. 载入题一生成的器件结构（init infile 同时读入网格、掺杂与电极）
+init infile=t1_nmos.str
+
+# 2. 物理模型与界面态（任务书要求：迁移率 + 复合模型 + 界面态密度）
+#    conmob : 迁移率随掺杂浓度变化
+#    fldmob : 迁移率随电场变化
+#    srh    : 肖克莱-里德-霍尔复合
+#    auger  : 俄歇复合（重掺杂区）
+#    bgn    : 禁带变窄（重掺杂）
+models conmob fldmob srh auger bgn
+#    界面态密度：qf 为等效界面电荷密度（cm^-2），s.n/s.p 为界面复合速度（cm/s）
+interface qf=3e10 s.n=1e4 s.p=1e4
+
+# 3. 接触：衬底与源接地。gate 为铝栅，默认即为理想欧姆边界；
+#    若需模拟 Al 的功函数可显式指定（接触功函数对 Vth 影响显著）
+contact name=substrate
+contact name=source
+contact name=gate
+contact name=drain
+
+# 4. 数值方法：先 newton，遇到不收敛再叠加 trap / 退化到 gummel
+method newton trap maxtrap=6
+
+# 5. 初始解（全部电极 0 V）
+solve init
+
+# ---------------------------------------------------------------------
+# 6. 输出特性 Id-Vds 曲线族
+#    对每个 Vgs：把该栅压下的解存成结构文件，再逐个载入扫描漏压
+# ---------------------------------------------------------------------
+solve vgate=1.0 outf=t2_vg10.str
+solve vgate=1.5 outf=t2_vg15.str
+solve vgate=2.0 outf=t2_vg20.str
+
+load infile=t2_vg10.str
+log outf=t2_idvds_vg10.log
+solve vdrain=0.0 vstep=0.1 vfinal=3.0 name=drain
+
+load infile=t2_vg15.str
+log outf=t2_idvds_vg15.log
+solve vdrain=0.0 vstep=0.1 vfinal=3.0 name=drain
+
+load infile=t2_vg20.str
+log outf=t2_idvds_vg20.log
+solve vdrain=0.0 vstep=0.1 vfinal=3.0 name=drain
+
+log off
+
+# 7. 叠加出图（即任务书要的"I-V 输出特性曲线族（多栅压叠加）"）
+#    TonyPlot 里再用 Plot→Display 调出 -Id(A/um) 与 Vdrain，并把三条曲线
+#    分别标为 Vgs=1.0 / 1.5 / 2.0 V，最后 File→Save Set Files 存成 t2_idvds.set
+tonyplot -overlay t2_idvds_vg10.log t2_idvds_vg15.log t2_idvds_vg20.log
+
+# ---------------------------------------------------------------------
+# 8. 转移特性 Id-Vgs（固定 Vds，扫 Vgs）
+# ---------------------------------------------------------------------
+load infile=t2_vg10.str
+# 先把漏压固定在一个合适的值（线性区末端/饱和区初段均可，报告里要写清楚）
+solve vdrain=0.1
+log outf=t2_idvgs.log
+solve vgate=0.0 vstep=0.05 vfinal=2.5 name=gate
+log off
+tonyplot t2_idvgs.log
+
+# ---------------------------------------------------------------------
+# 9. 提取阈值电压（任务书要求从转移特性提取 Vth）
+#    口径必须固定并写进报告，下面给两种常用口径：
+# ---------------------------------------------------------------------
+# 口径 A：恒定电流法（取 Id = 1e-7 A/um 对应的 Vg）
+extract name="Vth_cc" x.val from curve(v."gate", i."drain") where y.val=1e-7
+# 口径 B：最大斜率（最大跨导）法 —— 曲线斜率最大点的切线在 Vg 轴上的截距
+#        这是手册给出的标准写法（唐龙谷教材 例 1-36 / ATLAS 手册 extract 章）
+extract name="Vth_gm" xintercept(maxslope(curve(abs(v."gate"), abs(i."drain"))))
+
+quit
+
+# =====================================================================
+#  说明
+#  - 二维 ATLAS 的电流单位为 A/μm（线密度），电压为 V/μm。
+#    报告里写 Id 一律标单位，与理论对比时说明是否乘了器件宽度。
+#  - 若 Vth 落在 0~1.5 V 之外，优先检查：栅氧厚度（题一 Tox_gate）、
+#    界面电荷 qf、沟道掺杂、以及 gate 是否真的落在栅氧上。
+#  - "srh" 与 "consrh" 二选一（consrh 含浓度依赖寿命），报告里写明选了哪个。
+# =====================================================================
+

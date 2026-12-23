@@ -1,0 +1,81 @@
+# =====================================================================
+#  t4a_mixedmode_dc.in  ——  题四（1）：MixedMode 电路网表 + 初始静态工作点
+# ---------------------------------------------------------------------
+#  对应任务书：自举 NMOS 混合电路（瞬态分析）第 (1) 小问
+#    "根据图 1 节点连接关系建立 MixedMode 电路网表，配置各物理器件的模型
+#     与接触参数，求解 VIN = 0 V 时的初始直流工作点并保存状态文件。"
+#  前置：
+#     t1_nmos.str      （题一输出，四电极 gate/source/drain/substrate）
+#     t3_pn_diode.str  （题三输出，两电极 anode/cathode）
+#  输出：t4_init.str / t4_init.* （供 t4b 用 .LOAD 载入）
+# ---------------------------------------------------------------------
+#  电路（指导书 图 1）：
+#     节点① = VDD (2 V)
+#     VDD —(二极管，阳①/阴②)— 节点②
+#     节点② — C0 (100 fF) — 节点③ = VOUT
+#     nmos1：漏①、栅②、源③  （上管，自举通路）
+#     nmos2：漏③、栅④、源⑤=GND （下管，开关）
+#     节点④ = VIN
+#  关于衬底：指导书图 1 未画衬底端，本 deck 取"两个 NMOS 衬底均接 GND"。
+#     这是必须写进报告的假设——衬底接法通过体效应直接改变 Vth。
+# =====================================================================
+
+go atlas
+
+.BEGIN
+
+# ---- 电压源 ----
+# VDD 先给 1.0 V，随后用 .DC 从 1.0 扫到 2.0 V（模拟"上电"，也比直接
+# 给 2.0 V 更容易收敛；扫描终点的解就是 VDD=2 V、VIN=0 V 的静态工作点）
+VDD 1 0 1.0
+VIN 4 0 0.0
+
+# ---- 电容 ----
+C0 2 3 100f
+
+# ---- 数值器件（A 语句）----
+# 语法依据：atlas_users1.pdf 第 12 章 p.627
+#   Axxx n1=name1 n2=name2 ... infile=<结构文件> [WIDTH=<第三维宽度>]
+# 二极管：阳极接节点①，阴极接节点②
+AD1 1=ANODE 2=CATHODE INFILE=t3_pn_diode.str WIDTH=5
+# 上管 nmos1：漏①、栅②、源③、衬底接地
+AM1 1=DRAIN 2=GATE 3=SOURCE 0=SUBSTRATE INFILE=t1_nmos.str WIDTH=5
+# 下管 nmos2：漏③、栅④、源接地、衬底接地
+AM2 3=DRAIN 4=GATE 0=SOURCE 0=SUBSTRATE INFILE=t1_nmos.str WIDTH=5
+
+# ---- 初值猜测（帮助收敛，不影响最终解）----
+# 依据电路预期：②被二极管钳在 VDD-Vf 附近，③是 VOUT
+.NODESET V(1)=2.0 V(2)=1.4 V(3)=0.7 V(4)=0.0
+
+# ---- DC 扫描：VDD 1.0 -> 2.0 V，步长 0.1 V ----
+.DC LIN VDD 1.0 2.0 0.1
+
+# ---- 保存状态文件（下一步瞬态用 .LOAD 载入）----
+.SAVE OUTFILE=t4_init MASTER=t4_init.str
+
+.END
+
+# ---------------------------------------------------------------------
+# 器件级模型与数值设置（每一行都要带 DEVICE=器件名）
+# ---------------------------------------------------------------------
+# 二极管
+models  device=AD1 conmob fldmob srh auger bgn
+# 两个 NMOS
+models  device=AM1 conmob fldmob srh auger bgn
+models  device=AM2 conmob fldmob srh auger bgn
+
+# 接触与界面（与题二保持一致，便于横向对比）
+contact name=gate   device=AM1
+contact name=gate   device=AM2
+# 若你的版本不支持 interface 的 DEVICE= 参数，就把下面两行删掉、改成一行全局：
+#     interface qf=3e10
+interface qf=3e10 device=AM1
+interface qf=3e10 device=AM2
+
+# 数值方法（MixedMode 手册示例用 CLIM.DD/DVMAX 控制，这里给保守设置）
+method newton trap maxtrap=8
+
+# 启动仿真
+go atlas
+
+quit
