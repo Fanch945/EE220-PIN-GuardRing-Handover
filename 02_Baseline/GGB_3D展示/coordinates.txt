@@ -1,0 +1,12 @@
+s0 x/y (um): 0 5000 0 5000 display z: 0 1.1
+sn x/y (um): 0 5000 0 5000 display z: -0.085 -0.005
+sa x/y (um): 1000 4000 1000 4000 display z: 1.11 1.19
+s1a x/y (um): 900.0 4100.0 900.0 940.0 display z: 1.11 1.31
+s1b x/y (um): 900.0 4100.0 4060.0 4100.0 display z: 1.11 1.31
+s1c x/y (um): 900.0 940.0 940.0 4060.0 display z: 1.11 1.31
+s1d x/y (um): 4060.0 4100.0 940.0 4060.0 display z: 1.11 1.31
+s2a x/y (um): 810.0 4190.0 810.0 850.0 display z: 1.11 1.39
+s2b x/y (um): 810.0 4190.0 4150.0 4190.0 display z: 1.11 1.39
+s2c x/y (um): 810.0 850.0 850.0 4150.0 display z: 1.11 1.39
+s2d x/y (um): 4150.0 4190.0 850.0 4150.0 display z: 1.11 1.39
+PASS: 22 construction commands match text; 121 footprint cells checked. Display heights only.
