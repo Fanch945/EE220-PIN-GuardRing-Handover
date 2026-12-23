@@ -1,0 +1,74 @@
+# GuardRingProj | trial only, not run here. Check bias in log and .str.
+# Use only after corresponding R2/R3. Same voltage ramp as A0_bv.
+go atlas
+mesh
+x.mesh loc=0 spac=120
+x.mesh loc=333.33333333 spac=100
+x.mesh loc=666.66666667 spac=100
+x.mesh loc=1000 spac=4
+x.mesh loc=1010 spac=4
+x.mesh loc=1750 spac=150
+x.mesh loc=2500 spac=150
+x.mesh loc=3250 spac=150
+x.mesh loc=3990 spac=4
+x.mesh loc=4000 spac=4
+x.mesh loc=4333.33333333 spac=100
+x.mesh loc=4666.66666667 spac=100
+x.mesh loc=5000 spac=120
+y.mesh loc=0 spac=0.01
+y.mesh loc=0.05 spac=0.01
+y.mesh loc=0.2 spac=0.02
+y.mesh loc=0.3 spac=0.03
+y.mesh loc=0.5 spac=0.05
+y.mesh loc=0.7 spac=0.05
+y.mesh loc=0.9 spac=0.05
+y.mesh loc=1 spac=0.1
+y.mesh loc=1.2 spac=0.15
+y.mesh loc=1.5 spac=0.2
+y.mesh loc=2 spac=0.3
+y.mesh loc=3 spac=0.5
+y.mesh loc=5 spac=1
+y.mesh loc=8 spac=1.5
+y.mesh loc=12 spac=2.5
+y.mesh loc=20 spac=4
+y.mesh loc=30 spac=6
+y.mesh loc=45 spac=8
+y.mesh loc=60 spac=10
+y.mesh loc=80 spac=12
+y.mesh loc=110 spac=15
+y.mesh loc=160 spac=20
+y.mesh loc=210 spac=25
+y.mesh loc=250 spac=30
+y.mesh loc=350 spac=40
+y.mesh loc=480 spac=50
+y.mesh loc=539.8 spac=15
+y.mesh loc=548.8 spac=0.5
+y.mesh loc=549.8 spac=0.05
+y.mesh loc=549.9 spac=0.05
+y.mesh loc=550 spac=0.05
+region num=1 material=silicon x.min=0 x.max=5000 y.min=0 y.max=550
+electrode name=anode top x.min=1010 x.max=3990
+electrode name=cathode bottom
+doping uniform n.type conc=1e14
+doping uniform p.type conc=2.00001e19 x.min=1000 x.max=4000 y.min=0 y.max=0.2
+doping uniform n.type conc=9.99999e19 x.min=0 x.max=5000 y.min=549.8 y.max=550
+material material=silicon taun0=2e-7 taup0=1e-5 mun=1500
+models srh auger bgn fldmob print temp=300
+impact selb
+method newton trap maxtrap=10 climit=1e-4
+output e.field impact
+solve init
+log outf=H2_box.log
+solve vcathode=0
+solve vcathode=0.1
+solve vcathode=0.2
+solve vcathode=0.5
+solve vcathode=1 vstep=1 vfinal=5 name=cathode
+save outfile=H2_box_5V.str
+solve vcathode=10 vstep=5 vfinal=50 name=cathode
+save outfile=H2_box_50V.str
+solve vcathode=52 vstep=2 vfinal=600 name=cathode \
+  compliance=1e-5 cname=cathode
+save outfile=H2_box_last.str
+log off
+quit

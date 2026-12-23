@@ -1,0 +1,126 @@
+# GuardRingProj | candidate, verify generated mesh and accepted voltages
+go atlas
+mesh
+x.mesh loc=0 spac=120
+x.mesh loc=270 spac=100
+x.mesh loc=540 spac=100
+x.mesh loc=806.6 spac=3.8
+x.mesh loc=808.3 spac=1.4
+x.mesh loc=809.35 spac=0.9
+x.mesh loc=810 spac=0.65
+x.mesh loc=810.75 spac=1.1
+x.mesh loc=812.45 spac=3.8
+x.mesh loc=830 spac=5
+x.mesh loc=847.55 spac=3.8
+x.mesh loc=849.25 spac=1.1
+x.mesh loc=850 spac=0.65
+x.mesh loc=850.65 spac=0.9
+x.mesh loc=851.7 spac=1.4
+x.mesh loc=853.4 spac=3.8
+x.mesh loc=875 spac=6.25
+x.mesh loc=896.6 spac=3.8
+x.mesh loc=898.3 spac=1.4
+x.mesh loc=899.35 spac=0.9
+x.mesh loc=900 spac=0.65
+x.mesh loc=900.75 spac=1.1
+x.mesh loc=902.45 spac=3.8
+x.mesh loc=920 spac=5
+x.mesh loc=937.55 spac=3.8
+x.mesh loc=939.25 spac=1.1
+x.mesh loc=940 spac=0.65
+x.mesh loc=940.65 spac=0.9
+x.mesh loc=941.7 spac=1.4
+x.mesh loc=943.4 spac=3.8
+x.mesh loc=970 spac=7.5
+x.mesh loc=1000 spac=4
+x.mesh loc=1010 spac=4
+x.mesh loc=1750 spac=150
+x.mesh loc=2500 spac=150
+x.mesh loc=3250 spac=150
+x.mesh loc=3990 spac=4
+x.mesh loc=4000 spac=4
+x.mesh loc=4030 spac=7.5
+x.mesh loc=4056.6 spac=3.8
+x.mesh loc=4058.3 spac=1.4
+x.mesh loc=4059.35 spac=0.9
+x.mesh loc=4060 spac=0.65
+x.mesh loc=4060.75 spac=1.1
+x.mesh loc=4062.45 spac=3.8
+x.mesh loc=4080 spac=5
+x.mesh loc=4097.55 spac=3.8
+x.mesh loc=4099.25 spac=1.1
+x.mesh loc=4100 spac=0.65
+x.mesh loc=4100.65 spac=0.9
+x.mesh loc=4101.7 spac=1.4
+x.mesh loc=4103.4 spac=3.8
+x.mesh loc=4125 spac=6.25
+x.mesh loc=4146.6 spac=3.8
+x.mesh loc=4148.3 spac=1.4
+x.mesh loc=4149.35 spac=0.9
+x.mesh loc=4150 spac=0.65
+x.mesh loc=4150.75 spac=1.1
+x.mesh loc=4152.45 spac=3.8
+x.mesh loc=4170 spac=5
+x.mesh loc=4187.55 spac=3.8
+x.mesh loc=4189.25 spac=1.1
+x.mesh loc=4190 spac=0.65
+x.mesh loc=4190.65 spac=0.9
+x.mesh loc=4191.7 spac=1.4
+x.mesh loc=4193.4 spac=3.8
+x.mesh loc=4460 spac=100
+x.mesh loc=4730 spac=100
+x.mesh loc=5000 spac=120
+y.mesh loc=0 spac=0.01
+y.mesh loc=0.05 spac=0.01
+y.mesh loc=0.2 spac=0.02
+y.mesh loc=0.3 spac=0.03
+y.mesh loc=0.5 spac=0.05
+y.mesh loc=0.7 spac=0.05
+y.mesh loc=0.9 spac=0.05
+y.mesh loc=1 spac=0.1
+y.mesh loc=1.2 spac=0.15
+y.mesh loc=1.5 spac=0.2
+y.mesh loc=2 spac=0.3
+y.mesh loc=3 spac=0.5
+y.mesh loc=5 spac=1
+y.mesh loc=8 spac=1.5
+y.mesh loc=12 spac=2.5
+y.mesh loc=20 spac=4
+y.mesh loc=30 spac=6
+y.mesh loc=45 spac=8
+y.mesh loc=60 spac=10
+y.mesh loc=80 spac=12
+y.mesh loc=110 spac=15
+y.mesh loc=160 spac=20
+y.mesh loc=210 spac=25
+y.mesh loc=250 spac=30
+y.mesh loc=350 spac=40
+y.mesh loc=480 spac=50
+y.mesh loc=539.8 spac=15
+y.mesh loc=548.8 spac=0.5
+y.mesh loc=549.8 spac=0.05
+y.mesh loc=549.9 spac=0.05
+y.mesh loc=550 spac=0.05
+region num=1 material=silicon x.min=0 x.max=5000 y.min=0 y.max=550
+electrode name=anode top x.min=1010 x.max=3990
+electrode name=cathode bottom
+doping uniform n.type conc=1e14
+doping uniform p.type conc=2.00001e19 x.min=1000 x.max=4000 y.min=0 y.max=0.2
+doping uniform p.type conc=2.00001e19 x.min=810 x.max=850 y.min=0 y.max=0.7
+doping uniform p.type conc=2.00001e19 x.min=4150 x.max=4190 y.min=0 y.max=0.7
+doping uniform n.type conc=9.99999e19 x.min=0 x.max=5000 y.min=549.8 y.max=550
+material material=silicon taun0=2e-7 taup0=1e-5 mun=1500
+models srh auger bgn fldmob print temp=300
+impact selb
+method newton trap maxtrap=2 climit=1e-4
+output e.field impact
+solve init
+log outf=XO_outer.log
+solve vcathode=0
+save outfile=XO_outer_zero_check.str
+solve vcathode=0.00625
+save outfile=XO_outer_probe.str
+solve vcathode=0.0078125 vstep=0.0015625 vfinal=0.0125 name=cathode
+save outfile=XO_outer_last.str
+log off
+quit

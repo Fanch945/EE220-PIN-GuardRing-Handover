@@ -1,0 +1,12 @@
+case,source_log_case,nodes,accepted,last_V,stops,warning_lines,cannot_trap
+baseline_0ring,X0_none,20072,6,0.0125,target,0,0
+baseline_1ring,X1_to100mV,20072,66,0.1,target,8,0
+XO_outer,XO_outer,20072,8,0.0125,target,4,0
+baseline_2ring,X2_mesh,20072,1,0.0,zero_only,12,2
+S3_box,S3_box,12168,20,50.0,target,4,0
+J3_box,J3_box,12168,38,72.21972656,cannot_trap,40,1
+Joff,Joff,12168,33,76.0,target_impact_off,4,0
+H2_box,H2_box,8632,144,274.0,compliance,28,0
+baselineBV_0ring,baselineBV_0ring,8632,307,600.0,target,28,0
+M1x_low,M1x_low,19032,20,50.0,target,4,0
+M1x_high,M1x_high,19032,52,76.0,cannot_trap,64,1
