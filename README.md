@@ -1,4 +1,4 @@
-# EE220 · 硅 PIN 双保护环复现 · 交接仓库（Handover）
+﻿# EE220 · 硅 PIN 双保护环复现 · 交接仓库（Handover）
 
 > **状态（2026-12-24）：基础材料导入（第一版）。**
 > 本仓库只放**整理好的交接资料**；运行中的草稿/原始 `.str` 留在个人工作仓库。
@@ -9,7 +9,7 @@
 | 目录 | 内容 |
 |---|---|
 | [`01_Lab_Tutorial/`](01_Lab_Tutorial/) | **Lab 教程**：八册 TCAD 教程 v1.1（`00`–`07`，md + docx）、`README.md`、`勘误与修订记录_2026-12-23`、`assets/`。直接复制自已整理优化的 `Proj/tutorial/`，没有改动。 |
-| [`02_Baseline/`](02_Baseline/) | **Baseline 模型文件（0/1/2 环）**：`baseline_0ring.in`、`baseline_1ring.in`、`baseline_2ring.in` + [`README.md`](02_Baseline/README.md)（结构/材料/仿真/网格/计算说明）。 |
+| [`02_Baseline/`](02_Baseline/) | **Baseline 模型文件（0/1/2 环）**：`baseline_0ring.in`、`baseline_1ring.in`、`baseline_2ring.in` + [`README.md`](02_Baseline/README.md)（结构/材料/仿真/网格/计算说明）+ [`模型局限与踩坑`](02_Baseline/模型局限与踩坑_2026-12-24.md)（数据、warning、与论文距离、8 张前后对照图）。 |
 | [`03_Docs/`](03_Docs/) | **公用文档**：论文、Project 要求、5 人分工方案、TCAD 指导书/综合教程/安装报告/验收清单/参考 deck。 |
 
 ## Baseline 一眼看（同网格 20,072 节点、单块硅 + 掺杂窗口 + 环侧壁 x 加密）
