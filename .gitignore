@@ -2,6 +2,7 @@
 *.log
 !02_Baseline/baselineBV_0ring/*.log
 *.str
+!02_Baseline/TonyPlot3D_3D闭合环/*.str
 *.tmp
 __pycache__/
 *.pyc

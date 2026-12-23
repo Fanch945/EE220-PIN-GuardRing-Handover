@@ -1,0 +1,238 @@
+﻿
+
+                                   A T L A S
+
+            Version:  atlas 5.30.0.R (Wed May 13 17:58:02 PDT 2020)
+
+                           Copyright (c) 1984 - 2020
+                        Silvaco Inc. All rights reserved
+
+    We acknowledge the contribution of the following collaborative partners:
+
+                              Stanford University
+
+
+
+               ======================================================
+
+                  ATLAS                           : enabled
+
+                  S-PISCES                        : enabled
+
+                  BLAZE                           : enabled
+
+                  GIGA                            : enabled
+
+                  LUMINOUS                        : enabled
+
+                  LED                             : enabled
+
+                  TFT                             : enabled
+
+                  ORGANIC DISPLAY                 : enabled
+
+                  ORGANIC SOLAR                   : enabled
+
+                  MIXEDMODE                       : enabled
+
+                  LASER                           : enabled
+
+                  VCSEL                           : enabled
+
+                  FERRO                           : enabled
+
+                  QUANTUM                         : enabled
+
+                  NOISE                           : enabled
+
+                  REM                             : enabled
+
+                  MAGNETIC                        : enabled
+
+                  DEVICE3D                        : enabled
+
+                  THERMAL3D                       : enabled
+
+                  GIGA3D                          : enabled
+
+                  MIXEDMODE3D                     : enabled
+
+                  TFT3D                           : enabled
+
+                  QUANTUM3D                       : enabled
+
+                  LUMINOUS3D                      : enabled
+
+                  REM3D                           : enabled
+
+                  MAGNETIC3D                      : enabled
+
+                  LED3D                           : enabled
+
+                  LASER3D                         : enabled
+
+                  MIXEDMODE XL                    : enabled
+
+                  S-PISCES BUNDLE                 : enabled
+
+                  BLAZE BUNDLE                    : enabled
+
+                  TFT BUNDLE                      : enabled
+
+                  ORGANIC BUNDLE                  : enabled
+
+                  DEVICE3D BUNDLE                 : enabled
+
+                  TFT3D BUNDLE                    : enabled
+
+               ======================================================
+
+                           Wed Dec 23 01:05:56 2026
+
+                       Executing on host: LAPTOP-47381T1J
+                     Current SFLM Server: 127.0.0.1:3162/
+
+
+
+	####################################################
+	######                                        ######
+	######           Running on 1 CPU             ######
+	######           32 CPUs available            ######
+	######                                        ######
+	####################################################
+   1... # ========================================================================
+   2... #  grp_pin_2ring_closed_3d.in ?? **????**?? 3D ???2 ???? only?
+   3... #  ? grp_pin_2ring_3d.in?2D ??? z ???? = ????????? x-z ??
+   4... #  ? 4 ??????????GR1 ? 900..4100 / ? 940..4060?GR2 ? 810..4190 / ? 850..4150?
+   5... #  ??????? 1000..4000?x ? z?????? 1010..3990 ???
+   6... #  1 ? silicon ??? + box doping?n- 1e14 ???n+ 1e20 ?? 549.8..550?
+   7... #  p+ 2e19 ??? + GR1 4 ? + GR2 4 ???? 0.2 / 0.5 / 0.7??
+   8... #  ?????save?? solve???? TonyPlot3D ???/????????????????
+   9... # ========================================================================
+  10... go atlas
+  11... mesh three.d
+  12... x.mesh loc=0 spac=150
+  13... x.mesh loc=810 spac=15
+  14... x.mesh loc=850 spac=15
+  15... x.mesh loc=900 spac=15
+  16... x.mesh loc=940 spac=15
+  17... x.mesh loc=1000 spac=15
+  18... x.mesh loc=1010 spac=15
+  19... x.mesh loc=1500 spac=400
+  20... x.mesh loc=2500 spac=1000
+  21... x.mesh loc=3500 spac=400
+  22... x.mesh loc=3990 spac=15
+  23... x.mesh loc=4000 spac=15
+  24... x.mesh loc=4060 spac=15
+  25... x.mesh loc=4100 spac=15
+  26... x.mesh loc=4150 spac=15
+  27... x.mesh loc=4190 spac=15
+  28... x.mesh loc=4300 spac=100
+  29... x.mesh loc=5000 spac=150
+  30... y.mesh loc=0 spac=0.05
+  31... y.mesh loc=0.2 spac=0.1
+  32... y.mesh loc=0.5 spac=0.1
+  33... y.mesh loc=0.7 spac=0.15
+  34... y.mesh loc=1.2 spac=0.25
+  35... y.mesh loc=1.5 spac=0.3
+  36... y.mesh loc=2 spac=0.5
+  37... y.mesh loc=3 spac=1
+  38... y.mesh loc=5 spac=2
+  39... y.mesh loc=8 spac=3
+  40... y.mesh loc=12 spac=4
+  41... y.mesh loc=20 spac=8
+  42... y.mesh loc=30 spac=12
+  43... y.mesh loc=45 spac=15
+  44... y.mesh loc=60 spac=20
+  45... y.mesh loc=80 spac=30
+  46... y.mesh loc=110 spac=40
+  47... y.mesh loc=160 spac=50
+  48... y.mesh loc=210 spac=60
+  49... y.mesh loc=250 spac=80
+  50... y.mesh loc=350 spac=100
+  51... y.mesh loc=480 spac=60
+  52... y.mesh loc=540 spac=20
+  53... y.mesh loc=549.8 spac=1
+  54... y.mesh loc=550 spac=0.1
+  55... z.mesh loc=0 spac=150
+  56... z.mesh loc=810 spac=15
+  57... z.mesh loc=850 spac=15
+  58... z.mesh loc=900 spac=15
+  59... z.mesh loc=940 spac=15
+  60... z.mesh loc=1000 spac=15
+  61... z.mesh loc=1010 spac=15
+  62... z.mesh loc=1500 spac=400
+  63... z.mesh loc=2500 spac=1000
+  64... z.mesh loc=3500 spac=400
+  65... z.mesh loc=3990 spac=15
+  66... z.mesh loc=4000 spac=15
+  67... z.mesh loc=4060 spac=15
+  68... z.mesh loc=4100 spac=15
+  69... z.mesh loc=4150 spac=15
+  70... z.mesh loc=4190 spac=15
+  71... z.mesh loc=4300 spac=100
+  72... z.mesh loc=5000 spac=150
+
+  73... region num=1 material=silicon x.min=0 x.max=5000 y.min=0 y.max=550 z.min=0 z.max=5000
+  74... electrode name=anode top x.min=1010 x.max=3990 z.min=1010 z.max=3990
+  75... electrode name=cathode bottom
+
+  76... # ---- base: n- drift; n+ back; p+ anode square ----
+  77... doping uniform n.type conc=1e14 region=1
+  78... doping uniform n.type conc=1e20 region=1 y.min=549.8 y.max=550
+  79... doping uniform p.type conc=2e19 region=1 x.min=1000 x.max=4000 y.min=0 y.max=0.2 z.min=1000 z.max=4000
+
+  80... # ---- GR1: closed square ring, outer 900..4100, inner 940..4060, depth 0.5 ----
+  81... doping uniform p.type conc=2e19 region=1 x.min=900 x.max=4100 y.min=0 y.max=0.5 z.min=900 z.max=940
+  82... doping uniform p.type conc=2e19 region=1 x.min=900 x.max=4100 y.min=0 y.max=0.5 z.min=4060 z.max=4100
+  83... doping uniform p.type conc=2e19 region=1 x.min=900 x.max=940 y.min=0 y.max=0.5 z.min=940 z.max=4060
+  84... doping uniform p.type conc=2e19 region=1 x.min=4060 x.max=4100 y.min=0 y.max=0.5 z.min=940 z.max=4060
+
+  85... # ---- GR2: closed square ring, outer 810..4190, inner 850..4150, depth 0.7 ----
+  86... doping uniform p.type conc=2e19 region=1 x.min=810 x.max=4190 y.min=0 y.max=0.7 z.min=810 z.max=850
+  87... doping uniform p.type conc=2e19 region=1 x.min=810 x.max=4190 y.min=0 y.max=0.7 z.min=4150 z.max=4190
+  88... doping uniform p.type conc=2e19 region=1 x.min=810 x.max=850 y.min=0 y.max=0.7 z.min=850 z.max=4150
+  89... doping uniform p.type conc=2e19 region=1 x.min=4150 x.max=4190 y.min=0 y.max=0.7 z.min=850 z.max=4150
+
+  90... save outfile=grp_pin_2ring_closed_3d.str
+  91... quit
+ 
+ 
+Electrode #1
+Name: anode               
+ Number of boundary nodes: 169
+ Dimensions in microns: 
+       min         max
+ x 1.010e+003  3.990e+003 
+ y 0.000e+000  0.000e+000 
+ z 1.010e+003  3.990e+003 
+
+ 
+Electrode #2
+Name: cathode             
+ Number of boundary nodes: 3844
+ Dimensions in microns: 
+       min         max
+ x 0.000e+000  5.000e+003 
+ y 5.500e+002  5.500e+002 
+ z 0.000e+000  5.000e+003 
+
+
+Mesh statistics:
+ Total number of grid points    =  192200
+ Number of grid points in plane =    3100
+ Number of triangles in plane   =    5978
+ Obtuse triangles in plane      =       0  ( 0.0%)
+ Total number of z planes       =      62
+ Total number of prisms         =  364658
+  
+ Warning: No Solution Present.
+ Writing mesh only.
+
+Starting module:   DEVICE 3D                      
+
+
+MASTER format file written to grp_pin_2ring_closed_3d.str
+
+ATLAS version 5.30.0.R finished at Wed Dec 23 01:06:03 2026
+
